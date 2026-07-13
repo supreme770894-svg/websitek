@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ironline — Award-Winning Construction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0C0C0C;
+  --ink:#D7E2EA;
+  --steel-1:#646973;
+  --steel-2:#BBCCD7;
+  --orange:#EA580C;
+  --amber:#F59E0B;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg)}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Kanit',sans-serif;color:var(--ink);
+  overflow-x:hidden;overflow-x:clip; /* hidden = fallback for older mobile */
+}
+a,button{cursor:pointer}
+img,svg{display:block}
+.hero-heading{
+  background:linear-gradient(180deg,var(--steel-1) 0%,var(--steel-2) 100%);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+}
+main{overflow-x:hidden;overflow-x:clip}
+
+/* ---------- FadeIn ---------- */
+.fade{
+  opacity:0;
+  transform:translate(var(--fx,0px),var(--fy,30px));
+  transition:opacity var(--fd,.7s) cubic-bezier(.25,.1,.25,1) var(--fdel,0s),
+             transform var(--fd,.7s) cubic-bezier(.25,.1,.25,1) var(--fdel,0s);
+  will-change:opacity,transform;
+}
+.fade.in{opacity:1;transform:translate(0,0)}
+/* no-JS / very old browser safety net: never leave content invisible */
+.no-observer .fade{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .fade{opacity:1;transform:none;transition:none}
+  *,*::before,*::after{animation:none!important}
+}
+
+/* ---------- photo layering (photo on top, SVG placeholder beneath) ---------- */
+.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+
+/* ---------- buttons ---------- */
+.contact-btn{
+  display:inline-block;border:none;border-radius:9999px;
+  background:linear-gradient(123deg,#1F0B01 7%,var(--orange) 37%,#C2410C 72%,var(--amber) 100%);
+  box-shadow:0 4px 4px rgba(234,88,12,.25),4px 4px 12px #9A3412 inset;
+  outline:2px solid #fff;outline-offset:-3px;
+  color:#fff;font-weight:500;text-transform:uppercase;letter-spacing:.14em;
+  padding:12px 32px;font-size:12px;text-decoration:none;
+  transition:transform .2s,filter .2s;
+}
+.contact-btn:hover{transform:scale(1.04);filter:brightness(1.1)}
+.contact-btn:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.ghost-btn{
+  display:inline-block;border-radius:9999px;border:2px solid var(--ink);
+  color:var(--ink);font-weight:500;text-transform:uppercase;letter-spacing:.16em;
+  padding:10px 24px;font-size:12px;text-decoration:none;background:transparent;
+  transition:background .2s;white-space:nowrap;
+}
+.ghost-btn:hover{background:rgba(215,226,234,.1)}
+@media(min-width:640px){
+  .contact-btn{padding:14px 40px;font-size:14px}
+  .ghost-btn{padding:14px 40px;font-size:16px}
+}
+@media(min-width:768px){.contact-btn{padding:16px 48px;font-size:16px}}
+
+/* ---------- HERO ---------- */
+.hero{
+  min-height:100vh;min-height:100svh;
+  display:flex;flex-direction:column;position:relative;
+  overflow:hidden;
+}
+.navbar{display:flex;justify-content:space-between;padding:24px 24px 0;position:relative;z-index:30}
+.navbar a{
+  color:var(--ink);font-weight:500;text-transform:uppercase;letter-spacing:.08em;
+  text-decoration:none;font-size:13px;transition:opacity .2s;
+}
+.navbar a:hover{opacity:.7}
+.navbar a:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
+@media(min-width:768px){.navbar{padding:32px 40px 0}.navbar a{font-size:18px}}
+@media(min-width:1024px){.navbar a{font-size:1.4rem}}
+.hero-h1-wrap{overflow:hidden;margin-top:24px}
+.hero h1{
+  font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:.95;
+  white-space:nowrap;width:100%;text-align:center;
+  font-size:12.5vw;
+}
+@media(min-width:640px){.hero h1{font-size:13.5vw;margin-top:8px}}
+@media(min-width:768px){.hero h1{font-size:14.5vw;margin-top:-16px}}
+.hero-bottom{
+  margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;
+  padding:0 24px 28px;position:relative;z-index:20;gap:12px;
+}
+@media(min-width:640px){.hero-bottom{padding-bottom:32px}}
+@media(min-width:768px){.hero-bottom{padding:0 40px 40px}}
+.hero-tag{
+  color:var(--ink);font-weight:300;text-transform:uppercase;letter-spacing:.06em;line-height:1.35;
+  font-size:clamp(.72rem,1.4vw,1.5rem);max-width:170px;
+}
+@media(min-width:640px){.hero-tag{max-width:230px}}
+@media(min-width:768px){.hero-tag{max-width:290px}}
+.hero-visual{
+  position:absolute;left:50%;z-index:10;width:270px;
+  top:50%;transform:translate(-50%,-46%);
+}
+@media(min-width:640px){
+  .hero-visual{top:auto;bottom:0;transform:translateX(-50%);width:380px}
+}
+@media(min-width:768px){.hero-visual{width:470px}}
+@media(min-width:1024px){.hero-visual{width:560px}}
+.hero-visual svg{width:100%;height:auto;transition:transform .3s ease-out;will-change:transform}
+
+/* ---------- MARQUEE ---------- */
+.marquee{background:var(--bg);padding:88px 0 40px;overflow:hidden}
+@media(min-width:640px){.marquee{padding-top:128px}}
+@media(min-width:768px){.marquee{padding-top:160px}}
+.m-row{display:flex;gap:12px;will-change:transform;margin-bottom:12px;width:max-content}
+.tile{
+  width:300px;height:195px;border-radius:16px;flex-shrink:0;overflow:hidden;position:relative;
+  display:flex;align-items:flex-end;padding:16px;background:#161B21;
+}
+@media(min-width:640px){.tile{width:420px;height:270px;padding:20px}}
+.tile>span{
+  position:relative;z-index:3;font-weight:600;text-transform:uppercase;letter-spacing:.1em;
+  font-size:12px;color:#fff;opacity:.95;
+}
+.tile::after{
+  content:"";position:absolute;inset:0;z-index:2;
+  background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.6));
+}
+.tile .bgsvg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+
+/* ---------- ABOUT ---------- */
+.about{
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:80px 20px;position:relative;text-align:center;
+}
+@media(min-width:640px){.about{padding:80px 32px}}
+@media(min-width:768px){.about{padding:80px 40px}}
+.about h2{
+  font-weight:900;text-transform:uppercase;line-height:.95;letter-spacing:-.02em;
+  font-size:clamp(3rem,12vw,160px);
+}
+.about-text{
+  margin-top:44px;color:var(--ink);font-weight:500;line-height:1.65;
+  max-width:560px;font-size:clamp(1rem,2vw,1.35rem);position:relative;z-index:5;
+}
+@media(min-width:640px){.about-text{margin-top:56px}}
+@media(min-width:768px){.about-text{margin-top:64px}}
+.about-text i{font-style:normal;opacity:.2}
+.about .contact-btn{margin-top:60px;position:relative;z-index:5}
+@media(min-width:640px){.about .contact-btn{margin-top:80px}}
+@media(min-width:768px){.about .contact-btn{margin-top:96px}}
+.corner{position:absolute;color:var(--steel-2);z-index:1}
+.corner svg{width:100%;height:auto}
+.c-tl{width:90px;top:4%;left:2%}
+.c-bl{width:80px;bottom:6%;left:3%}
+.c-tr{width:90px;top:4%;right:2%}
+.c-br{width:96px;bottom:6%;right:3%}
+@media(min-width:640px){
+  .c-tl{width:160px;left:2%}.c-bl{width:140px;left:6%;bottom:8%}
+  .c-tr{width:160px;right:2%}.c-br{width:170px;right:6%;bottom:8%}
+}
+@media(min-width:768px){
+  .c-tl{width:210px;left:4%}.c-bl{width:180px;left:10%}
+  .c-tr{width:210px;right:4%}.c-br{width:220px;right:10%}
+}
+
+/* ---------- SERVICES ---------- */
+.services{
+  background:#fff;color:var(--bg);
+  border-radius:40px 40px 0 0;
+  padding:80px 20px;position:relative;z-index:5;
+}
+@media(min-width:640px){.services{border-radius:50px 50px 0 0;padding:96px 32px}}
+@media(min-width:768px){.services{border-radius:60px 60px 0 0;padding:128px 40px}}
+.services h2{
+  color:var(--bg);font-weight:900;text-transform:uppercase;text-align:center;
+  line-height:.95;letter-spacing:-.02em;font-size:clamp(3rem,12vw,160px);
+  margin-bottom:56px;
+}
+@media(min-width:640px){.services h2{margin-bottom:80px}}
+@media(min-width:768px){.services h2{margin-bottom:112px}}
+.svc-list{max-width:1024px;margin:0 auto}
+.svc-item{
+  display:flex;gap:20px;align-items:flex-start;
+  padding:30px 0;border-bottom:1px solid rgba(12,12,12,.15);
+}
+.svc-item:first-child{border-top:1px solid rgba(12,12,12,.15)}
+@media(min-width:640px){.svc-item{padding:40px 0;gap:40px}}
+@media(min-width:768px){.svc-item{padding:48px 0;gap:56px}}
+.svc-num{font-weight:900;line-height:.9;color:var(--bg);font-size:clamp(2.6rem,10vw,140px);flex-shrink:0}
+.svc-body h3{
+  font-weight:500;text-transform:uppercase;letter-spacing:.02em;
+  font-size:clamp(1rem,2.2vw,2.1rem);margin-bottom:10px;color:var(--bg);
+}
+.svc-body p{
+  font-weight:300;line-height:1.65;max-width:640px;
+  font-size:clamp(.85rem,1.6vw,1.25rem);color:rgba(12,12,12,.6);
+}
+
+/* ---------- PROJECTS ---------- */
+.projects{
+  background:var(--bg);
+  border-radius:40px 40px 0 0;
+  margin-top:-40px;position:relative;z-index:10;
+  padding:80px 16px 110px;
+}
+@media(min-width:640px){.projects{border-radius:50px 50px 0 0;margin-top:-48px;padding:96px 32px 140px}}
+@media(min-width:768px){.projects{border-radius:60px 60px 0 0;margin-top:-56px;padding:128px 40px 160px}}
+.projects h2{
+  font-weight:900;text-transform:uppercase;text-align:center;line-height:.95;
+  letter-spacing:-.02em;font-size:clamp(3rem,12vw,160px);margin-bottom:56px;
+}
+@media(min-width:768px){.projects h2{margin-bottom:96px}}
+.card-holder{height:85vh;position:relative}
+.p-card{
+  position:sticky;top:84px;
+  border-radius:32px;border:2px solid var(--ink);background:var(--bg);
+  padding:14px;max-width:1120px;margin:0 auto;
+  will-change:transform;transform-origin:top center;
+}
+@media(min-width:640px){.p-card{border-radius:50px;padding:24px;top:96px}}
+@media(min-width:768px){.p-card{top:128px;border-radius:60px;padding:32px}}
+.p-top{
+  display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;
+  padding:6px 6px 18px;
+}
+@media(min-width:640px){.p-top{padding:8px 8px 24px}}
+.p-left{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+@media(min-width:640px){.p-left{gap:24px}}
+.p-num{font-weight:900;line-height:.9;font-size:clamp(2.2rem,8vw,120px)}
+.p-meta small{
+  display:block;font-weight:300;text-transform:uppercase;letter-spacing:.2em;
+  font-size:clamp(.65rem,1.2vw,.9rem);opacity:.6;margin-bottom:4px;
+}
+.p-meta h3{
+  font-weight:600;text-transform:uppercase;letter-spacing:.02em;
+  font-size:clamp(1.05rem,3vw,2.4rem);
+}
+.p-grid{display:grid;grid-template-columns:1fr;gap:10px}
+.p-col1{display:grid;gap:10px}
+@media(min-width:560px){.p-grid{grid-template-columns:40% 1fr;gap:12px}.p-col1{gap:12px}}
+.p-img{border-radius:26px;overflow:hidden;position:relative;background:#161B21}
+@media(min-width:640px){.p-img{border-radius:50px}}
+@media(min-width:768px){.p-img{border-radius:60px}}
+.p-img .bgsvg{width:100%;height:100%;position:absolute;inset:0;z-index:0}
+.p-i1{height:clamp(130px,16vw,230px)}
+.p-i2{height:clamp(160px,22vw,340px)}
+.p-i3{height:240px}
+@media(min-width:560px){.p-i3{height:auto;min-height:clamp(300px,40vw,584px)}}
+
+/* ---------- FOOTER ---------- */
+footer{padding:36px 24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-weight:300;font-size:12px;text-transform:uppercase;letter-spacing:.08em;opacity:.75}
+footer a{color:var(--ink);text-decoration:none}
+footer a:hover{opacity:.7}
+</style>
+</head>
+<body>
+<main>
+
+<!-- ============ 1. HERO ============ -->
+<section class="hero" id="top">
+  <nav class="navbar fade" style="--fy:-20px" aria-label="Main">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="hero-h1-wrap">
+    <h1 class="hero-heading fade" style="--fy:40px;--fdel:.15s">Ironline&nbsp;Co.</h1>
+  </div>
+
+  <div class="hero-visual fade" id="magnet" style="--fy:30px;--fdel:.6s" aria-hidden="true">
+    <svg id="magnetInner" viewBox="0 0 560 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#646973"/><stop offset="1" stop-color="#BBCCD7"/>
+        </linearGradient>
+        <linearGradient id="glassy" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2A3139"/><stop offset="1" stop-color="#11161B"/>
+        </linearGradient>
+      </defs>
+      <rect x="60" y="200" width="110" height="240" fill="url(#glassy)" stroke="#3B444E"/>
+      <rect x="200" y="120" width="150" height="320" fill="url(#glassy)" stroke="#3B444E"/>
+      <rect x="380" y="250" width="120" height="190" fill="url(#glassy)" stroke="#3B444E"/>
+      <g fill="#F59E0B" opacity=".85">
+        <rect x="215" y="140" width="14" height="14"/><rect x="245" y="140" width="14" height="14"/>
+        <rect x="305" y="170" width="14" height="14"/><rect x="215" y="200" width="14" height="14"/>
+        <rect x="275" y="230" width="14" height="14"/><rect x="305" y="290" width="14" height="14"/>
+        <rect x="75" y="220" width="12" height="12"/><rect x="105" y="250" width="12" height="12"/>
+        <rect x="135" y="220" width="12" height="12"/><rect x="75" y="300" width="12" height="12"/>
+        <rect x="395" y="270" width="12" height="12"/><rect x="455" y="300" width="12" height="12"/>
+        <rect x="425" y="340" width="12" height="12"/>
+      </g>
+      <g fill="#3B444E">
+        <rect x="245" y="170" width="14" height="14"/><rect x="275" y="140" width="14" height="14"/>
+        <rect x="305" y="140" width="14" height="14"/><rect x="245" y="200" width="14" height="14"/>
+        <rect x="215" y="260" width="14" height="14"/><rect x="275" y="290" width="14" height="14"/>
+        <rect x="105" y="220" width="12" height="12"/><rect x="135" y="250" width="12" height="12"/>
+        <rect x="75" y="250" width="12" height="12"/><rect x="425" y="270" width="12" height="12"/>
+        <rect x="455" y="270" width="12" height="12"/><rect x="395" y="340" width="12" height="12"/>
+      </g>
+      <g stroke="url(#steel)" stroke-width="6" stroke-linecap="round">
+        <path d="M420 440V60"/>
+        <path d="M150 78 L540 78"/>
+        <path d="M420 60 L420 40 L448 78"/>
+        <path d="M150 78 L185 110 M185 78 L220 110 M220 78 L255 110 M255 78 L290 110 M290 78 L325 110 M325 78 L360 110 M360 78 L395 110"/>
+        <path d="M150 110 L395 110"/>
+        <path d="M420 100 L404 118 M420 140 L404 158 M420 180 L404 198 M420 220 L404 238 M420 260 L404 278 M420 300 L404 318 M420 340 L404 358 M420 380 L404 398"/>
+        <path d="M404 60 L404 440"/>
+      </g>
+      <rect x="500" y="78" width="40" height="34" rx="4" fill="url(#steel)"/>
+      <path d="M210 110 V 210" stroke="#BBCCD7" stroke-width="3"/>
+      <rect x="160" y="210" width="100" height="20" rx="4" fill="#EA580C"/>
+      <circle cx="420" cy="36" r="6" fill="#EA580C">
+        <animate attributeName="opacity" values="1;.2;1" dur="2s" repeatCount="indefinite"/>
+      </circle>
+    </svg>
+  </div>
+
+  <div class="hero-bottom">
+    <p class="hero-tag fade" style="--fy:20px;--fdel:.35s">an award-winning construction firm building landmark projects that stand for generations</p>
+    <a class="contact-btn fade" style="--fy:20px;--fdel:.5s" href="#contact">Get a Bid</a>
+  </div>
+</section>
+
+<!-- ============ 2. MARQUEE ============ -->
+<section class="marquee" id="marquee" aria-label="Recent project highlights">
+  <div class="m-row" id="row1"></div>
+  <div class="m-row" id="row2"></div>
+</section>
+
+<!-- ============ 3. ABOUT ============ -->
+<section class="about" id="about">
+  <div class="corner c-tl fade" style="--fx:-80px;--fy:0px;--fd:.9s;--fdel:.1s" aria-hidden="true">
+    <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 100 V50 l40-30 40 30v50"/><path d="M45 100 V70h30v30"/><path d="M10 100h100"/></svg>
+  </div>
+  <div class="corner c-bl fade" style="--fx:-80px;--fy:0px;--fd:.9s;--fdel:.25s" aria-hidden="true">
+    <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="60" cy="60" r="34"/><path d="M60 26v-12M60 106v-12M26 60H14M106 60H94M60 60l18-18"/></svg>
+  </div>
+  <div class="corner c-tr fade" style="--fx:80px;--fy:0px;--fd:.9s;--fdel:.15s" aria-hidden="true">
+    <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M25 85a35 35 0 0 1 70 0"/><path d="M60 50V30"/><path d="M15 85h90v14H15z"/><path d="M42 56l-8-14M78 56l8-14"/></svg>
+  </div>
+  <div class="corner c-br fade" style="--fx:80px;--fy:0px;--fd:.9s;--fdel:.3s" aria-hidden="true">
+    <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><rect x="18" y="30" width="84" height="60" rx="4"/><path d="M18 50h84M46 30v20M74 30v20M32 50v40M60 50v40M88 50v40"/></svg>
+  </div>
+
+  <h2 class="hero-heading fade" style="--fy:40px">About us</h2>
+  <p class="about-text" id="animText">For over two decades, Ironline has delivered commercial, residential, and civic projects on time and on budget. From groundbreaking to ribbon cutting, we build with precision, safety, and pride — earning national design-build awards along the way. Let&rsquo;s build something that lasts!</p>
+  <a class="contact-btn fade" style="--fy:20px" href="#contact">Get a Bid</a>
+</section>
+
+<!-- ============ 4. SERVICES ============ -->
+<section class="services" id="services">
+  <h2 class="fade" style="--fy:40px">Services</h2>
+  <div class="svc-list">
+    <div class="svc-item fade" style="--fdel:0s">
+      <span class="svc-num">01</span>
+      <div class="svc-body">
+        <h3>Pre-Construction</h3>
+        <p>Feasibility studies, budgeting, scheduling, and value engineering that de-risk your project before the first shovel hits the ground.</p>
+      </div>
+    </div>
+    <div class="svc-item fade" style="--fdel:.1s">
+      <span class="svc-num">02</span>
+      <div class="svc-body">
+        <h3>General Contracting</h3>
+        <p>Full-scope construction management with vetted trade partners, rigorous site safety, and transparent weekly reporting.</p>
+      </div>
+    </div>
+    <div class="svc-item fade" style="--fdel:.2s">
+      <span class="svc-num">03</span>
+      <div class="svc-body">
+        <h3>Design-Build</h3>
+        <p>One team, one contract — architecture and construction under a single roof for faster delivery and fewer change orders.</p>
+      </div>
+    </div>
+    <div class="svc-item fade" style="--fdel:.3s">
+      <span class="svc-num">04</span>
+      <div class="svc-body">
+        <h3>Renovation &amp; Restoration</h3>
+        <p>Adaptive reuse, historic restoration, and tenant improvements that honor the original structure while modernizing everything inside it.</p>
+      </div>
+    </div>
+    <div class="svc-item fade" style="--fdel:.4s">
+      <span class="svc-num">05</span>
+      <div class="svc-body">
+        <h3>Civil &amp; Sitework</h3>
+        <p>Grading, utilities, foundations, and concrete — the unglamorous work done right, so everything above it performs for decades.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. PROJECTS ============ -->
+<section class="projects" id="projects">
+  <h2 class="hero-heading fade" style="--fy:40px">Projects</h2>
+
+  <div class="card-holder">
+    <article class="p-card">
+      <div class="p-top">
+        <div class="p-left">
+          <span class="p-num hero-heading">01</span>
+          <div class="p-meta"><small>Commercial · 2025 AIA Award</small><h3>Meridian Tower</h3></div>
+        </div>
+        <a class="ghost-btn" href="#contact">View Project</a>
+      </div>
+      <div class="p-grid">
+        <div class="p-col1">
+          <div class="p-img p-i1" data-ph="1541888946425-d81bb19240f5"></div>
+          <div class="p-img p-i2" data-ph="1504307651254-35680f356dfd"></div>
+        </div>
+        <div class="p-img p-i3" data-ph="1486406146926-c627a92ad1ab"></div>
+      </div>
+    </article>
+  </div>
+
+  <div class="card-holder">
+    <article class="p-card">
+      <div class="p-top">
+        <div class="p-left">
+          <span class="p-num hero-heading">02</span>
+          <div class="p-meta"><small>Residential · Design-Build</small><h3>Hollow Creek Residences</h3></div>
+        </div>
+        <a class="ghost-btn" href="#contact">View Project</a>
+      </div>
+      <div class="p-grid">
+        <div class="p-col1">
+          <div class="p-img p-i1" data-ph="1600585154340-be6161a56a0c"></div>
+          <div class="p-img p-i2" data-ph="1512917774080-9991f1c4c750"></div>
+        </div>
+        <div class="p-img p-i3" data-ph="1568605114967-8130f3a36994"></div>
+      </div>
+    </article>
+  </div>
+
+  <div class="card-holder">
+    <article class="p-card">
+      <div class="p-top">
+        <div class="p-left">
+          <span class="p-num hero-heading">03</span>
+          <div class="p-meta"><small>Civic · Historic Restoration</small><h3>Union Depot Restoration</h3></div>
+        </div>
+        <a class="ghost-btn" href="#contact">View Project</a>
+      </div>
+      <div class="p-grid">
+        <div class="p-col1">
+          <div class="p-img p-i1" data-ph="1449157291145-7efd050a4d0e"></div>
+          <div class="p-img p-i2" data-ph="1487958449943-2429e8be8625"></div>
+        </div>
+        <div class="p-img p-i3" data-ph="1494891848038-7bd202a2afeb"></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="about" id="contact" style="min-height:70vh">
+  <h2 class="hero-heading fade" style="--fy:40px">Build with us</h2>
+  <p class="about-text fade" style="--fdel:.15s">Tell us about your project — commercial, residential, or civic. We respond to every bid request within two business days.</p>
+  <a class="contact-btn fade" style="--fy:20px;--fdel:.3s" href="mailto:bids@ironline.example">bids@ironline.example</a>
+</section>
+
+<footer>
+  <span>© 2026 Ironline Construction Co. · Licensed &amp; bonded</span>
+  <a href="#top">Back to top ↑</a>
+</footer>
+
+</main>
+
+<script>
+(function(){
+'use strict';
+var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ================= FadeIn (IO with safety fallback) ================= */
+if('IntersectionObserver' in window){
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  },{rootMargin:'50px 0px 50px 0px',threshold:0});
+  document.querySelectorAll('.fade').forEach(function(el){ io.observe(el); });
+  /* safety net: anything still hidden 3s after it enters viewport region gets shown */
+  setTimeout(function(){
+    document.querySelectorAll('.fade:not(.in)').forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if(r.top < innerHeight && r.bottom > 0) el.classList.add('in');
+    });
+  },3000);
+}else{
+  document.documentElement.classList.add('no-observer');
+}
+
+/* ================= Construction photos (Unsplash CDN with SVG fallback) ================= */
+var UNSPLASH = function(id,w){return 'https://images.unsplash.com/photo-'+id+'?auto=format&fit=crop&w='+(w||900)+'&q=60';};
+
+var marqueePhotos = [
+  '1541888946425-d81bb19240f5', /* crane site */
+  '1504307651254-35680f356dfd', /* construction cranes */
+  '1487958449943-2429e8be8625', /* concrete building */
+  '1486406146926-c627a92ad1ab', /* facade */
+  '1449157291145-7efd050a4d0e', /* low angle building */
+  '1460574283810-2aab119d8511', /* architecture */
+  '1431576901776-e539bd916ba2', /* architecture */
+  '1439337153520-7082a56a81f4', /* glass roof */
+  '1581094794329-c8112a89af12', /* engineer */
+  '1503387762-592deb58ef4e',    /* blueprints */
+  '1494891848038-7bd202a2afeb', /* building corner */
+  '1512917774080-9991f1c4c750', /* modern house */
+  '1568605114967-8130f3a36994', /* house */
+  '1600585154340-be6161a56a0c', /* modern home */
+  '1600607687939-ce8a6c25118c', /* interior build */
+  '1600566753086-00f18fb6b3ea', /* house exterior */
+  '1416331108676-a22ccb276e35'  /* home construction */
+];
+var siteNames = ['Meridian Tower','Hollow Creek','Union Depot','Summit Medical','Eastside Lofts','Riverline Bridge','Cedar Mill HQ','Northgate Arena','Foundry Hall','Granite Plaza','Lakeview Villas','Ironworks Lab','Beacon Library','Quarry Offices','Harbor Terminal','Stonebrook K-8','Vista Parking','Mercer Warehouse','Copper Line','Trailhead Center','Anvil Studios'];
+
+/* generative SVG placeholder shown beneath each photo (and if photo fails) */
+function tileSVG(seed){
+  var h1=110+(seed*37)%80, h2=70+(seed*53)%110, h3=95+(seed*29)%95;
+  return '<svg class="bgsvg" viewBox="0 0 420 270" preserveAspectRatio="xMidYMid slice">'
+    +'<rect width="420" height="270" fill="#161B21"/>'
+    +'<g fill="#2B333C">'
+    +'<rect x="30" y="'+(270-h1)+'" width="90" height="'+h1+'"/>'
+    +'<rect x="150" y="'+(210-h2)+'" width="120" height="'+(h2+60)+'"/>'
+    +'<rect x="300" y="'+(270-h3)+'" width="80" height="'+h3+'"/></g>'
+    +'<g fill="#F59E0B" opacity=".8">'
+    +'<rect x="'+(45+(seed*13)%40)+'" y="'+(280-h1+(seed*17)%40)+'" width="9" height="9"/>'
+    +'<rect x="'+(165+(seed*23)%70)+'" y="'+(230-h2+(seed*11)%50)+'" width="9" height="9"/></g>'
+    +'<path d="M150 '+(210-h2)+' h120" stroke="#EA580C" stroke-width="5"/>'
+    +'<path d="M0 270h420" stroke="#EA580C" stroke-width="4" opacity=".6"/></svg>';
+}
+function addPhoto(container,id,w){
+  var img=document.createElement('img');
+  img.className='ph';img.alt='';img.loading='lazy';img.decoding='async';
+  img.src=UNSPLASH(id,w);
+  img.onerror=function(){ img.remove(); }; /* falls back to the SVG art underneath */
+  container.appendChild(img);
+}
+
+/* ================= Build marquee rows ================= */
+function buildRow(rowEl,names,photoOffset){
+  var frag=document.createDocumentFragment();
+  for(var r=0;r<3;r++){
+    for(var i=0;i<names.length;i++){
+      var t=document.createElement('div');t.className='tile';
+      t.innerHTML=tileSVG(i+photoOffset);
+      addPhoto(t,marqueePhotos[(i+photoOffset)%marqueePhotos.length],640);
+      var s=document.createElement('span');s.textContent=names[i];
+      t.appendChild(s);
+      frag.appendChild(t);
+    }
+  }
+  rowEl.appendChild(frag);
+}
+var row1=document.getElementById('row1'),row2=document.getElementById('row2');
+buildRow(row1,siteNames.slice(0,11),0);
+buildRow(row2,siteNames.slice(11),11);
+
+/* ================= Project card photos ================= */
+document.querySelectorAll('.p-img[data-ph]').forEach(function(el,i){
+  el.innerHTML=tileSVG(i*7+3);
+  addPhoto(el,el.getAttribute('data-ph'),el.classList.contains('p-i3')?1100:800);
+});
+
+/* ================= Char-by-char reveal setup ================= */
+var p=document.getElementById('animText');
+var text=p.textContent;p.textContent='';
+var chars=[];
+var frag=document.createDocumentFragment();
+for(var ci=0;ci<text.length;ci++){
+  var em=document.createElement('i');em.textContent=text[ci];
+  frag.appendChild(em);chars.push(em);
+}
+p.appendChild(frag);
+if(reduced){chars.forEach(function(c){c.style.opacity=1;});}
+
+/* ================= rAF ticker: marquee + reveal + card stacking =================
+   A single requestAnimationFrame loop instead of scroll listeners —
+   scroll events are throttled/suppressed during momentum scrolling on
+   many mobile browsers, which is why the animations previously froze. */
+var mq=document.getElementById('marquee');
+var cards=Array.prototype.slice.call(document.querySelectorAll('.p-card'));
+var total=cards.length;
+cards.forEach(function(c,i){
+  var base=matchMedia('(min-width:768px)').matches?128:(matchMedia('(min-width:640px)').matches?96:84);
+  c.style.top=(base+i*28)+'px';
+});
+var lastY=-1;
+var rowW=0;
+function measure(){rowW=row2.scrollWidth/3;}
+measure();
+window.addEventListener('resize',measure);
+window.addEventListener('load',measure);
+
+function tick(){
+  var y=window.pageYOffset||document.documentElement.scrollTop;
+  if(y!==lastY){
+    lastY=y;
+    /* marquee */
+    var off=(y-mq.offsetTop+window.innerHeight)*0.3;
+    row1.style.transform='translate3d('+(-(off-200))+'px,0,0)';
+    row2.style.transform='translate3d('+((off-200)-rowW)+'px,0,0)';
+    /* char reveal */
+    var r=p.getBoundingClientRect(),vh=window.innerHeight;
+    var start=vh*0.8,end=vh*0.2;
+    var prog=(start-r.top)/(start-end+r.height);
+    prog=Math.max(0,Math.min(1,prog));
+    var n=Math.floor(prog*chars.length*1.15);
+    for(var i=0;i<chars.length;i++){chars[i].style.opacity=i<n?1:0.2;}
+    /* card stacking */
+    for(var k=0;k<total;k++){
+      var holder=cards[k].parentElement,hr=holder.getBoundingClientRect();
+      var target=1-(total-1-k)*0.03;
+      var pr=Math.max(0,Math.min(1,(vh*0.4-hr.top)/hr.height));
+      var scale=1-(1-target)*pr;
+      cards[k].style.transform='scale('+scale+')';
+    }
+  }
+  requestAnimationFrame(tick);
+}
+if(!reduced){requestAnimationFrame(tick);}
+else{row2.style.transform='translate3d('+(-rowW)+'px,0,0)';}
+
+/* ================= Magnet (desktop pointers only) ================= */
+var mag=document.getElementById('magnet'),magIn=document.getElementById('magnetInner');
+if(!reduced && matchMedia('(pointer:fine)').matches){
+  var PAD=150,STR=3;
+  window.addEventListener('mousemove',function(e){
+    var r=mag.getBoundingClientRect();
+    var cx=r.left+r.width/2,cy=r.top+r.height/2;
+    var dx=e.clientX-cx,dy=e.clientY-cy;
+    if(Math.abs(dx)<r.width/2+PAD&&Math.abs(dy)<r.height/2+PAD){
+      magIn.style.transition='transform .3s ease-out';
+      magIn.style.transform='translate3d('+(dx/STR)+'px,'+(dy/STR)+'px,0)';
+    }else{
+      magIn.style.transition='transform .6s ease-in-out';
+      magIn.style.transform='translate3d(0,0,0)';
+    }
+  },{passive:true});
+}
+})();
+</script>
+</body>
+</html>
